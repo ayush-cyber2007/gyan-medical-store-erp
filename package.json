@@ -1,0 +1,23 @@
+{
+  "name": "gyan-medical-store-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gyan Medical Store ERP - Offline-First, Multi-Device Pharmacy ERP for Shop No. 51, Nanakmatta, Uttarakhand",
+  "workspaces": [
+    "apps/server",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace=apps/server run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=packages/shared run build && npm --workspace=packages/validation run build && npm --workspace=packages/database run build && npm --workspace=packages/business-logic run build && npm --workspace=apps/server run build && npm --workspace=apps/web run build",
+    "typecheck": "npm --workspace=packages/shared run typecheck && npm --workspace=packages/validation run typecheck && npm --workspace=packages/database run typecheck && npm --workspace=packages/business-logic run typecheck && npm --workspace=apps/server run typecheck && npm --workspace=apps/web run typecheck",
+    "test": "npm --workspace=packages/business-logic run test && npm --workspace=apps/server run test",
+    "db:seed": "npm --workspace=packages/database run seed",
+    "start": "npm --workspace=apps/server run start"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
